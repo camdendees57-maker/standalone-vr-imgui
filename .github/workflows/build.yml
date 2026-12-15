@@ -21,10 +21,12 @@ jobs:
         sudo apt-get update
         sudo apt-get install -y cmake ninja-build git
 
-    - name: Fetch ImGui
+    - name: Fetch deps
       run: |
         git clone --depth 1 https://github.com/ocornut/imgui.git
-        # OpenXR headers would go here if needed; stubs for now
+        git clone --depth 1 --branch release-1.1.40 https://github.com/KhronosGroup/OpenXR-SDK.git
+        mkdir -p openxr/openxr
+        cp -r OpenXR-SDK/include/openxr/* openxr/openxr/
 
     - name: Build arm64
       run: |
