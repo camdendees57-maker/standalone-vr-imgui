@@ -3,7 +3,19 @@ project(vr_imgui)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_library(vr_imgui SHARED vr_imgui.cpp)
+set(IMGUI_SOURCES
+    imgui/imgui.cpp
+    imgui/imgui_draw.cpp
+    imgui/imgui_tables.cpp
+    imgui/imgui_widgets.cpp
+    imgui/backends/imgui_impl_vulkan.cpp
+    imgui/backends/imgui_impl_opengl3.cpp
+)
+
+add_library(vr_imgui SHARED
+    vr_imgui.cpp
+    ${IMGUI_SOURCES}
+)
 
 target_include_directories(vr_imgui PRIVATE
     ${CMAKE_SOURCE_DIR}/imgui
