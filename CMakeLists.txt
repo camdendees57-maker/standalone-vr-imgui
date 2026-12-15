@@ -7,6 +7,7 @@ add_library(vr_imgui SHARED vr_imgui.cpp)
 
 target_include_directories(vr_imgui PRIVATE
     ${CMAKE_SOURCE_DIR}/imgui
+    ${CMAKE_SOURCE_DIR}/imgui/backends
     ${CMAKE_SOURCE_DIR}/openxr
 )
 
