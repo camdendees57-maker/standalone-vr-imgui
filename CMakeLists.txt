@@ -17,5 +17,4 @@ target_link_libraries(vr_imgui
     vulkan
     GLESv3
     EGL
-    openxr_loader
 )
